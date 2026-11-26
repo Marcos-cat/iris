@@ -18,7 +18,7 @@ S!         ↚^ $"⊃(_)"/$"_|_"˜⍚⊂@∘˜⍚↯@⋅-@a°□₁
   CoordError ↚ ⨬(
     ⨬◌(˜⍤0$"Expected number array with X and Y components, but got shape _")≠2⊸⬚2⊣◌
   | ◌◌
-  | ˜⍤0$"Expeced number or complex array, but got a _ array" ⨬"character""box"=1 ⊙◌
+  | ˜⍤0$"Expected number or complex array, but got a _ array" ⨬"character""box"=1 ⊙◌
   )⊸⊗0_3 ⊃type△
 
   # Convert an array from complex coordinates to vector cooridinates
