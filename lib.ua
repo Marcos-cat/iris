@@ -155,7 +155,7 @@ FormatName  ↚ ⍥$"_ with alpha"≥2⟜(⨬("grayscale"|"color")◿₂)
   # Size ?
   # Track caller!
   Size ← (°T.Coords ⌅(
-      Os‼macos÷₂ ⊟Rayua.GetRenderWidth Rayua.GetRenderHeight
+      ⊟Rayua.GetRenderWidth Rayua.GetRenderHeight
     | ⍥⊸(˜⍤0$"Window size must be greater than zero, but it is _"F) ¬×⊸⊃(≍1/×>0|≍[2]△) ⌈ ⍥(↯2)≍[]⊸△ °Full 0
       Rayua.SetWindowSize °⊟))
 
@@ -194,7 +194,7 @@ FormatName  ↚ ⍥$"_ with alpha"≥2⟜(⨬("grayscale"|"color")◿₂)
   IsTunnel! ↚ ⊸(⍤$"_ must take a connection"^≍□"connection"⊣)
 
   # This could probably be done better with a system function for looking at PATH
-  HasBore ↚ memo!(
+  HasBore ↚ memo(
     ⍚⍜⇌(↙⊸˜⊗pathsep) /◇⊂⍚⍣&fld[] ⊜□⊸≠ ˜⊏":;" ≍"windows"osfamily &var"PATH"
     ˜∊□ ⊂"bore" ⍥(⊂@.)⊸(±⧻) exeext
     ⍤"`bore` must be installed to use Net. Install it with `$ cargo install bore-cli`"
@@ -215,7 +215,7 @@ FormatName  ↚ ⍥$"_ with alpha"≥2⟜(⨬("grayscale"|"color")◿₂)
   )
 
   # Thread ? LocalPort
-  StartThread ↚ spawn!⍢(⍣(send0°binary ⍜(&tcpa|&rb∞ ⊸&tcpsrt0.5)|⋅&ep)|1) &tcpl $"localhost:_"
+  StartThread ↚ spawn⍢(⍣(send0°binary ⍜(&tcpa|&rb∞ ⊸&tcpsrt0.5)|⋅&ep)|1) &tcpl $"localhost:_"
 
   # Start a network tunnel
   #
@@ -408,7 +408,7 @@ IsTexture ↚ ≍□"texture"⬚∞⊣
   )
 
   # ? Font Size
-  LoadFont ↚ ⨬(memo!(Rayua.LoadFontEx⊙⊙[])|memo!Rayua.GetFontDefault)⊸≍∞ ⊙(↥₅ ⍥⁅₋₁ ⊸>₁₀₀)
+  LoadFont ↚ ⨬(memo(Rayua.LoadFontEx⊙⊙[])|memoRayua.GetFontDefault)⊸≍∞ ⊙(↥₅ ⍥⁅₋₁ ⊸>₁₀₀)
 
   # Print text to the window
   #
@@ -449,8 +449,8 @@ IsTexture ↚ ≍□"texture"⬚∞⊣
   Texture ← Texture.Draw
 
   RenderTxDims ↚ (°ℂ↥Window!⊃FullSize Size)
-  RenderTxRect ↚ (memo![⊃⊓⋅0∘⊓∘¯ RenderTxDims])
-  RenderTx     ↚ (memo!(Rayua.LoadRenderTexture RenderTxDims))
+  RenderTxRect ↚ (memo[⊃⊓⋅0∘⊓∘¯ RenderTxDims])
+  RenderTx     ↚ (memo(Rayua.LoadRenderTexture RenderTxDims))
 
   # Draw to the Canvas, then draw the canvas to the window
   #
@@ -762,7 +762,11 @@ IsTexture ↚ ≍□"texture"⬚∞⊣
 
 # Open a new window with a title
 # ? Size Title
-Open ← Rayua.InitWindow ⊓(°⊟ ⍥(↯2)≍[]⊸△ T.Coords|$"_") Rayua.SetTraceLogLevel Rayua.TraceLogLevel.Warning
+Open ← (
+  Rayua.SetTraceLogLevel Rayua.TraceLogLevel.Warning
+  Rayua.SetConfigFlags Rayua.ConfigFlags.WindowHighDPI
+  Rayua.InitWindow ⊓(°⊟ ⍥(↯2)≍[]⊸△ T.Coords|$"_")
+)
 
 # ? Conditional Body
 Loop‼ ← Rayua.CloseWindow ⍢(
